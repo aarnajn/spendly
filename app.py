@@ -1,0 +1,39 @@
+import streamlit as st
+if "expenses" not in st.session_state:
+    st.session_state.expenses = []
+
+st.title("Spendly")
+st.sidebar.title("Menu")
+st.sidebar.write("Dashboard")
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Total Expenses", "₹0")
+col2.metric("Monthly Budget", "₹0")
+col3.metric("Remaining Balance", "₹0")
+st.subheader("Add Expense")
+
+amount = st.number_input("Amount", min_value=0.0)
+category = st.selectbox("Category", ["Food", "Travel", "Shopping", "Bills", "Other"])
+description = st.text_input("Description")
+date = st.date_input("Date")
+
+if st.button("Add Expense"):
+    if description == "" or amount <= 0:
+        st.error("Enter a description and an amount above 0.")
+    else:
+        expense = {
+            "description": description,
+            "amount": amount,
+            "category": category,
+            "date": str(date),
+        }
+        st.session_state.expenses.append(expense)
+        
+    st.subheader("Expenses")
+st.table(st.session_state.expenses)
+
+total = 0
+for e in st.session_state.expenses:
+    total = total + e["amount"]
+
+st.write("Total:", total)
