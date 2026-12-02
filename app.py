@@ -1,13 +1,25 @@
 import streamlit as st
 if "expenses" not in st.session_state:
     st.session_state.expenses = []
+def calculate_total(expenses):
+    total = 0
+    for e in expenses:
+        total = total + e["amount"]
+    return total
+
+def calculate_category_total(expenses, category):
+    total = 0
+    for e in expenses:
+        if e["category"] == category:
+            total = total + e["amount"]
+    return total
 
 st.title("Spendly")
 st.sidebar.title("Menu")
 st.sidebar.write("Dashboard")
 col1, col2, col3 = st.columns(3)
 
-col1.metric("Total Expenses", "₹0")
+
 col2.metric("Monthly Budget", "₹0")
 col3.metric("Remaining Balance", "₹0")
 st.subheader("Add Expense")
@@ -29,11 +41,14 @@ if st.button("Add Expense"):
         }
         st.session_state.expenses.append(expense)
         
-    st.subheader("Expenses")
+st.subheader("Expenses")
 st.table(st.session_state.expenses)
 
-total = 0
-for e in st.session_state.expenses:
-    total = total + e["amount"]
-
+total = calculate_total(st.session_state.expenses)
 st.write("Total:", total)
+
+col1.metric("Total Expenses", "₹" + str(calculate_total(st.session_state.expenses)))
+
+for cat in ["Food", "Travel", "Shopping", "Bills", "Other"]:
+    cat_total = calculate_category_total(st.session_state.expenses, cat)
+    st.write(cat + ":", cat_total)
