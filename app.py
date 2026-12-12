@@ -52,3 +52,13 @@ col1.metric("Total Expenses", "₹" + str(calculate_total(st.session_state.expen
 for cat in ["Food", "Travel", "Shopping", "Bills", "Other"]:
     cat_total = calculate_category_total(st.session_state.expenses, cat)
     st.write(cat + ":", cat_total)
+    
+st.subheader("Delete Expense")
+delete_index = st.number_input("Expense number to delete", min_value=0, step=1)
+
+if st.button("Delete"):
+    if 0 <= delete_index < len(st.session_state.expenses):
+        st.session_state.expenses.pop(delete_index)
+        st.rerun()
+    else:
+        st.error("No expense with that number.")
