@@ -62,3 +62,20 @@ if st.button("Delete"):
         st.rerun()
     else:
         st.error("No expense with that number.")
+
+st.subheader("Edit Expense")
+edit_index = st.number_input("Expense number to edit", min_value=0, step=1)
+
+if 0 <= edit_index < len(st.session_state.expenses):
+    selected = st.session_state.expenses[edit_index]
+    st.write("Editing:", selected["description"])
+    new_amount = st.number_input("New amount", min_value=0.0, value=selected["amount"])
+    new_category = st.selectbox("New category", ["Food", "Travel", "Shopping", "Bills", "Other"], index=["Food", "Travel", "Shopping", "Bills", "Other"].index(selected["category"]))
+    new_description = st.text_input("New description", value=selected["description"])
+    if st.button("Save Changes"):
+        selected["amount"] = new_amount
+        selected["description"] = new_description
+        selected["category"] = new_category
+        st.rerun()
+else:
+    st.error("No expense with that number.")
